@@ -9,6 +9,8 @@ import { ScholarshipGridSkeleton } from '../components/Skeletons'
 import ErrorAlert from '../components/ErrorAlert'
 import { getErrorMessage } from '../lib/api'
 import { daysUntil } from '../lib/format'
+import heroBg from '../assets/hero-bg.png'
+import megaphoneIcon from '../assets/megaphone.png'
 
 export default function HomePage(): React.JSX.Element {
   const navigate = useNavigate()
@@ -36,13 +38,18 @@ export default function HomePage(): React.JSX.Element {
   return (
     <div className="space-y-14">
       {/* Hero */}
-      <section className="hero overflow-hidden rounded-box bg-gradient-to-br from-primary to-indigo-900 text-primary-content">
-        <div className="hero-content w-full max-w-4xl flex-col px-6 py-14 text-center sm:py-20">
+      <section
+        className="hero overflow-hidden rounded-box bg-[#0a1a3f] bg-cover bg-center text-white"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      >
+        {/* Dark overlay keeps the hero text readable over the bright light streaks */}
+        <div className="hero-overlay bg-gradient-to-b from-slate-950/40 via-slate-950/25 to-slate-950/50" />
+        <div className="hero-content relative w-full max-w-4xl flex-col px-6 py-14 text-center sm:py-20">
           <span className="badge badge-secondary">Community &amp; Social Impact</span>
           <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl">
             ค้นหาทุนการศึกษา<br className="sm:hidden" />ที่ใช่สำหรับคุณ
           </h1>
-          <p className="max-w-2xl text-primary-content/80 sm:text-lg">
+          <p className="max-w-2xl text-white/85 sm:text-lg">
             ศูนย์รวมข้อมูลทุนจากทั่วโลก กรองตามประเทศ ระดับการศึกษา สาขาวิชา และประเภททุน
             พร้อมแบ่งปันทุนที่คุณรู้จักให้คนอื่นได้ใช้โอกาสนี้
           </p>
@@ -88,7 +95,31 @@ export default function HomePage(): React.JSX.Element {
               onClick={() => browseLevel(level)}
               className="card border border-base-300 bg-base-100 p-5 text-center transition hover:border-primary hover:shadow-md"
             >
-              <span className="text-3xl" aria-hidden="true">{LEVEL_ICONS[level]}</span>
+              {/* Icon is used as a mask so every icon renders in the theme's primary color.
+                  Some icon files have more empty space than others, so they are scaled up to look the same size.
+                  The book's lines are thin, so the wrapper's drop-shadows thicken its stroke. */}
+              <span
+                className="mx-auto block"
+                style={
+                  level === 'MASTER'
+                    ? {
+                        filter:
+                          'drop-shadow(0.35px 0 0 var(--color-primary)) drop-shadow(0 0.35px 0 var(--color-primary))',
+                      }
+                    : undefined
+                }
+                aria-hidden="true"
+              >
+                <span
+                  className={`block h-12 w-12 bg-primary ${level === 'DOCTORAL' || level === 'HIGH_SCHOOL' ? 'scale-[1.3]' : level === 'BACHELOR' || level === 'MASTER' ? 'scale-[1.2]' : ''}`}
+                  style={{
+                    maskImage: `url(${LEVEL_ICONS[level]})`,
+                    maskSize: 'contain',
+                    maskRepeat: 'no-repeat',
+                    maskPosition: 'center',
+                  }}
+                />
+              </span>
               <span className="mt-2 font-semibold">{LEVEL_LABELS[level]}</span>
             </button>
           ))}
@@ -99,7 +130,7 @@ export default function HomePage(): React.JSX.Element {
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold">ใกล้ปิดรับสมัคร</h2>
+            <h2 className="text-2xl font-bold">ใกล้ครบกำหนดการเปิดรับสมัคร</h2>
             <p className="text-base-content/70">รีบสมัครก่อนหมดเวลา</p>
           </div>
           <Link to="/scholarships" className="btn btn-outline btn-primary btn-sm">ดูทุนทั้งหมด →</Link>
@@ -120,9 +151,18 @@ export default function HomePage(): React.JSX.Element {
       {/* CTA */}
       <section className="card border border-secondary/40 bg-secondary/10">
         <div className="card-body items-center gap-3 text-center sm:flex-row sm:text-left">
-          <span className="text-5xl" aria-hidden="true">🤝</span>
+          <span
+            className="block h-16 w-16 shrink-0 bg-primary"
+            style={{
+              maskImage: `url(${megaphoneIcon})`,
+              maskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              maskPosition: 'center',
+            }}
+            aria-hidden="true"
+          />
           <div className="flex-1">
-            <h2 className="text-xl font-bold">รู้จักทุนที่น่าสนใจ? แบ่งปันให้ชุมชน</h2>
+            <h2 className="text-xl font-bold">ร่วมส่งต่อโอกาสให้แก่ชุมชน</h2>
             <p className="text-base-content/70">โพสต์ข้อมูลทุนเพื่อให้นักเรียนนักศึกษาคนอื่นเข้าถึงโอกาสได้มากขึ้น</p>
           </div>
           <Link to="/posts/new" className="btn btn-primary">โพสต์ทุน</Link>

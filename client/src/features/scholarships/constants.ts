@@ -1,4 +1,9 @@
 import type { FundingType, ScholarshipSort, StudyLevel } from '../../types'
+import schoolIcon from '../../assets/school.png'
+import capIcon from '../../assets/cap.png'
+import bookIcon from '../../assets/book-open.png'
+import microscopeIcon from '../../assets/microscope.png'
+import clockIcon from '../../assets/clock.png'
 
 export const LEVEL_LABELS: Record<StudyLevel, string> = {
   HIGH_SCHOOL: 'มัธยมศึกษา',
@@ -16,20 +21,22 @@ export const FUNDING_LABELS: Record<FundingType, string> = {
   RESEARCH_GRANT: 'ทุนวิจัย',
 }
 
+// สี tag ประเภททุน: พื้นอ่อน + ตัวหนังสือเข้ม ให้เห็นชัดบนการ์ดสีขาว
 export const FUNDING_BADGE: Record<FundingType, string> = {
-  FULL: 'badge-success',
-  PARTIAL: 'badge-warning',
-  TUITION_WAIVER: 'badge-info',
-  LIVING_STIPEND: 'badge-accent',
-  RESEARCH_GRANT: 'badge-secondary',
+  FULL: 'border-fuchsia-200 bg-fuchsia-100 text-fuchsia-800',
+  PARTIAL: 'border-amber-200 bg-amber-100 text-amber-800',
+  TUITION_WAIVER: 'border-sky-200 bg-sky-100 text-sky-800',
+  LIVING_STIPEND: 'border-indigo-200 bg-indigo-100 text-indigo-800',
+  RESEARCH_GRANT: 'border-teal-200 bg-teal-100 text-teal-800',
 }
 
+// ไอคอนระดับการศึกษา (ไฟล์ใน src/assets)
 export const LEVEL_ICONS: Record<StudyLevel, string> = {
-  HIGH_SCHOOL: '🏫',
-  BACHELOR: '🎓',
-  MASTER: '📘',
-  DOCTORAL: '🔬',
-  SHORT_COURSE: '⏱️',
+  HIGH_SCHOOL: schoolIcon,
+  BACHELOR: capIcon,
+  MASTER: bookIcon,
+  DOCTORAL: microscopeIcon,
+  SHORT_COURSE: clockIcon,
 }
 
 // ตัวเลือกในฟอร์มโพสต์ทุน

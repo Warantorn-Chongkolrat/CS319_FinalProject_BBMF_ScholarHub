@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router'
 import { useAuthStore } from '../stores/authStore'
 import { useBookmarkStore } from '../stores/bookmarkStore'
 import { useSignOut } from '../features/auth/hooks'
+import logo from '../assets/logo.svg'
 
 const linkClass = ({ isActive }: { isActive: boolean }): string => (isActive ? 'menu-active font-semibold' : '')
 
@@ -43,8 +44,8 @@ export default function Navbar(): React.JSX.Element {
             </ul>
           </div>
           <Link to="/" className="flex items-center gap-1.5 text-base font-extrabold text-primary sm:gap-2 sm:text-lg">
-            <img src="/favicon.svg" alt="" className="h-7 w-7 sm:h-8 sm:w-8" />
-            <span>Scholarship<span className="text-secondary">Hub</span></span>
+            <img src={logo} alt="" className="h-7 w-7 sm:h-8 sm:w-8" />
+            <span>Scholarship<span className="text-accent">Hub</span></span>
           </Link>
         </div>
 

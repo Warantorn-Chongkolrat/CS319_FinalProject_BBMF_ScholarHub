@@ -49,7 +49,7 @@ export default function MyPostsPage(): React.JSX.Element {
             {data.map((scholarship) => (
               <li key={scholarship.id} className="card border border-base-300 bg-base-100">
                 <div className="card-body flex-col gap-4 p-4 sm:flex-row sm:items-center">
-                  <span className="text-3xl" aria-hidden="true">{getFlag(scholarship.country)}</span>
+                  <span className="text-2xl" aria-hidden="true">{getFlag(scholarship.country)}</span>
                   <div className="min-w-0 flex-1 space-y-1">
                     <Link to={`/scholarships/${scholarship.id}`} className="link-hover line-clamp-1 font-semibold">
                       {scholarship.title}

@@ -66,15 +66,15 @@ export default function ScholarshipDetailPage(): React.JSX.Element {
         <article className="space-y-6 lg:col-span-2">
           <header className="space-y-3">
             <div className="flex items-center gap-2 text-base-content/70">
-              <span className="text-3xl" aria-hidden="true">{getFlag(scholarship.country)}</span>
+              <span className="text-xl leading-none" aria-hidden="true">{getFlag(scholarship.country)}</span>
               <span>{scholarship.country}</span>
             </div>
             <h1 className="text-2xl font-bold leading-snug sm:text-3xl">{scholarship.title}</h1>
             <p className="text-lg text-base-content/70">{scholarship.provider}</p>
             <div className="flex flex-wrap gap-2">
-              <span className="badge badge-primary badge-soft">{LEVEL_LABELS[scholarship.level]}</span>
-              <span className={`badge badge-soft ${FUNDING_BADGE[scholarship.fundingType]}`}>{FUNDING_LABELS[scholarship.fundingType]}</span>
-              <span className="badge badge-ghost">{scholarship.fieldOfStudy}</span>
+              <span className="badge border-blue-200 bg-blue-100 text-blue-900">{LEVEL_LABELS[scholarship.level]}</span>
+              <span className={`badge ${FUNDING_BADGE[scholarship.fundingType]}`}>{FUNDING_LABELS[scholarship.fundingType]}</span>
+              <span className="badge border-violet-200 bg-violet-100 text-violet-800">{scholarship.fieldOfStudy}</span>
               <DeadlineBadge deadline={scholarship.deadline} />
             </div>
           </header>
@@ -111,7 +111,7 @@ export default function ScholarshipDetailPage(): React.JSX.Element {
                 </div>
               )}
               <a href={scholarship.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
-                ไปยังเว็บไซต์สมัครทุน ↗
+                ไปยังเว็บไซต์สมัครทุน
               </a>
               <BookmarkButton scholarshipId={scholarship.id} variant="full" />
               <div className="divider my-0" />
