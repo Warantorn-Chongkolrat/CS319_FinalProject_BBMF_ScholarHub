@@ -1,0 +1,64 @@
+// Scholarship Hub data model
+// User 1 ── N Scholarship (ผู้ใช้ 1 คนโพสต์ทุนได้หลายทุน)
+// Bookmarks ไม่ได้เก็บใน DB: เก็บเป็น scholarship id ใน Zustand (persist ลง localStorage) ฝั่ง client
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ระดับการศึกษาที่ทุนรองรับ
+enum StudyLevel {
+  HIGH_SCHOOL
+  BACHELOR
+  MASTER
+  DOCTORAL
+  SHORT_COURSE
+}
+
+// ประเภทของทุน
+enum FundingType {
+  FULL
+  PARTIAL
+  TUITION_WAIVER
+  LIVING_STIPEND
+  RESEARCH_GRANT
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  username     String        @unique @db.VarChar(30)
+  email        String        @unique @db.VarChar(120)
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  scholarships Scholarship[]
+}
+
+model Scholarship {
+  id           Int         @id @default(autoincrement())
+  title        String      @db.VarChar(150)
+  provider     String      @db.VarChar(120)
+  description  String      @db.Text
+  eligibility  String      @db.Text
+  country      String      @db.VarChar(60)
+  level        StudyLevel
+  fieldOfStudy String      @db.VarChar(80)
+  fundingType  FundingType
+  amount       String?     @db.VarChar(120)
+  deadline     DateTime
+  applyUrl     String      @db.VarChar(300)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  // ผู้โพสต์ทุน: ถ้าลบ user โพสต์ของ user คนนั้นจะถูกลบตาม (Cascade)
+  authorId Int
+  author   User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([country])
+  @@index([level])
+  @@index([fundingType])
+  @@index([authorId])
+}

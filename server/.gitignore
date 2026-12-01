@@ -1,0 +1,4 @@
+node_modules
+dist
+# Keep environment variables (database password, JWT secret) out of version control
+.env
