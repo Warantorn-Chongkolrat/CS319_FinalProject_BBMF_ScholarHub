@@ -107,10 +107,25 @@ export async function getScholarship(req: Request, res: Response): Promise<void>
   sendSuccess(res, 200, "ดึงข้อมูลทุนสำเร็จ", scholarship);
 }
 
+// ชื่อทุนห้ามซ้ำ (เทียบเฉพาะชื่อ ไม่สนตัวพิมพ์เล็ก/ใหญ่) ตอนแก้ไขให้ข้ามทุนของตัวเอง
+async function assertUniqueTitle(title: string, excludeId?: number): Promise<void> {
+  const duplicate = await prisma.scholarship.findFirst({
+    where: {
+      title: { equals: title, mode: "insensitive" },
+      ...(excludeId ? { id: { not: excludeId } } : {}),
+    },
+    select: { id: true },
+  });
+  if (duplicate) {
+    throw new HttpError(409, `มีทุนชื่อ '${title}' อยู่ในระบบแล้ว กรุณาใช้ชื่ออื่น`);
+  }
+}
+
 // POST /api/scholarships
 export async function createScholarship(req: Request, res: Response): Promise<void> {
   const { userId } = getAuthUser(req);
   const data = parseOrThrow(scholarshipBodySchema, req.body);
+  await assertUniqueTitle(data.title);
   const scholarship = await prisma.scholarship.create({
     data: { ...data, authorId: userId },
     include: includeAuthor,
@@ -125,6 +140,7 @@ export async function updateScholarship(req: Request, res: Response): Promise<vo
   const data = parseOrThrow(scholarshipBodySchema, req.body);
 
   await findOwnedScholarship(id, userId);
+  await assertUniqueTitle(data.title, id);
   const scholarship = await prisma.scholarship.update({
     where: { id },
     data,
