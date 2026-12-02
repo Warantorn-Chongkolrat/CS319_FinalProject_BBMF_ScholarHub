@@ -110,9 +110,11 @@ export default function ScholarshipDetailPage(): React.JSX.Element {
                   <p className="font-semibold">{scholarship.amount}</p>
                 </div>
               )}
-              <a href={scholarship.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
-                ไปยังเว็บไซต์สมัครทุน
-              </a>
+              {scholarship.applyUrl && (
+                <a href={scholarship.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
+                  ไปยังเว็บไซต์สมัครทุน
+                </a>
+              )}
               <BookmarkButton scholarshipId={scholarship.id} variant="full" />
               <div className="divider my-0" />
               <p className="text-sm text-base-content/60">

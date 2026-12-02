@@ -19,7 +19,7 @@ function toFormValues(scholarship: Scholarship): ScholarshipFormValues {
     fundingType: scholarship.fundingType,
     amount: scholarship.amount ?? '',
     deadline: toDateInputValue(scholarship.deadline),
-    applyUrl: scholarship.applyUrl,
+    applyUrl: scholarship.applyUrl ?? '',
     description: scholarship.description,
     eligibility: scholarship.eligibility,
   }

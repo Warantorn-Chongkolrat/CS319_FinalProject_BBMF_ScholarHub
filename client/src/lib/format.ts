@@ -9,6 +9,11 @@ export function daysUntil(iso: string): number {
   return Math.ceil((new Date(iso).getTime() - Date.now()) / DAY_MS)
 }
 
+// วันนี้ (เวลาไทย) ในรูป YYYY-MM-DD ใช้เป็นวันปิดรับสมัครที่เร็วที่สุดที่เลือกได้
+export function todayDateInputValue(): string {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' })
+}
+
 // แปลง ISO date เป็น YYYY-MM-DD สำหรับ <input type="date">
 export function toDateInputValue(iso: string): string {
   const date = new Date(iso)

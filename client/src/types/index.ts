@@ -53,7 +53,7 @@ export interface Scholarship {
   fundingType: FundingType
   amount: string | null
   deadline: string
-  applyUrl: string
+  applyUrl: string | null
   createdAt: string
   updatedAt: string
   authorId: number
@@ -72,7 +72,7 @@ export interface ScholarshipInput {
   fundingType: FundingType
   amount: string | null
   deadline: string
-  applyUrl: string
+  applyUrl: string | null
 }
 
 export type ScholarshipStatus = 'all' | 'open' | 'closed'

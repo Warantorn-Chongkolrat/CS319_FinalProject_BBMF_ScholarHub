@@ -3,6 +3,7 @@ import type { ScholarshipInput } from '../../../types'
 import { FUNDING_TYPES, STUDY_LEVELS } from '../../../types'
 import { FIELD_OPTIONS, FUNDING_LABELS, LEVEL_LABELS } from '../constants'
 import { ANY_COUNTRY, COUNTRIES, getFlag } from '../countries'
+import { todayDateInputValue } from '../../../lib/format'
 import {
   EMPTY_FORM,
   validateScholarshipForm,
@@ -147,12 +148,12 @@ export default function ScholarshipForm({
 
             <fieldset className="fieldset">
               <legend className="fieldset-legend">วันปิดรับสมัคร *</legend>
-              <input type="date" name="deadline" className={inputClass('deadline', 'input')} value={values.deadline} onChange={handleChange} />
+              <input type="date" name="deadline" min={todayDateInputValue()} className={inputClass('deadline', 'input')} value={values.deadline} onChange={handleChange} />
               {fieldError('deadline')}
             </fieldset>
 
             <fieldset className="fieldset">
-              <legend className="fieldset-legend">ลิงก์สมัคร / เว็บไซต์ทางการ *</legend>
+              <legend className="fieldset-legend">ลิงก์สมัคร / เว็บไซต์ทางการ (ไม่บังคับ)</legend>
               <input type="url" name="applyUrl" className={inputClass('applyUrl', 'input')} placeholder="https://..." value={values.applyUrl} onChange={handleChange} />
               {fieldError('applyUrl')}
             </fieldset>

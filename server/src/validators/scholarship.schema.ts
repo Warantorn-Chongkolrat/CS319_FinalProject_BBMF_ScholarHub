@@ -43,9 +43,19 @@ export const scholarshipBodySchema = z.object({
   fundingType: z.enum(FundingType, { error: "ประเภททุนไม่ถูกต้อง" }),
   amount: z.string().trim().max(120, "มูลค่าทุนยาวเกิน 120 ตัวอักษร").nullish()
     .transform((value) => (value ? value : null)),
-  deadline: z.coerce.date({ error: "วันปิดรับสมัครไม่ถูกต้อง" }),
-  applyUrl: z.url({ error: "ลิงก์สมัครต้องเป็น URL ที่ถูกต้อง (ขึ้นต้นด้วย http:// หรือ https://)" })
-    .max(300, "ลิงก์สมัครยาวเกินไป"),
+  // วันปิดรับสมัครต้องยังไม่ผ่านไป (client ส่งมาเป็นเวลาสิ้นวันของวันที่เลือก)
+  deadline: z.coerce
+    .date({ error: "วันปิดรับสมัครไม่ถูกต้อง" })
+    .refine((value) => value.getTime() >= Date.now(), "วันปิดรับสมัครต้องไม่เป็นวันที่ผ่านมาแล้ว"),
+  // ลิงก์สมัครไม่บังคับ: ว่าง / null = ไม่มีลิงก์
+  applyUrl: z
+    .union([
+      z.literal(""),
+      z.url({ error: "ลิงก์สมัครต้องเป็น URL ที่ถูกต้อง (ขึ้นต้นด้วย http:// หรือ https://)" })
+        .max(300, "ลิงก์สมัครยาวเกินไป"),
+    ])
+    .nullish()
+    .transform((value) => (value ? value : null)),
 });
 
 // query string ของ GET /api/scholarships

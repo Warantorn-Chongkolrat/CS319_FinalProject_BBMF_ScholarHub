@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { FUNDING_TYPES, STUDY_LEVELS, type ScholarshipInput } from '../../types'
+import { todayDateInputValue } from '../../lib/format'
 
 // ค่าในฟอร์ม (ทุกช่องเป็น string ก่อนแปลง)
 export interface ScholarshipFormValues {
@@ -41,8 +42,16 @@ export const scholarshipFormSchema = z.object({
   fieldOfStudy: z.string().trim().min(2, 'กรุณาเลือกสาขาวิชา').max(80, 'ชื่อสาขาวิชายาวเกินไป'),
   fundingType: z.enum(FUNDING_TYPES, { error: 'กรุณาเลือกประเภททุน' }),
   amount: z.string().trim().max(120, 'มูลค่าทุนยาวเกิน 120 ตัวอักษร'),
-  deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'กรุณาเลือกวันปิดรับสมัคร'),
-  applyUrl: z.url({ error: 'ลิงก์ต้องเป็น URL ที่ถูกต้อง เช่น https://example.org' }),
+  deadline: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'กรุณาเลือกวันปิดรับสมัคร')
+    // YYYY-MM-DD เทียบแบบ string ได้ตรงตามลำดับวัน
+    .refine((value) => value >= todayDateInputValue(), 'วันปิดรับสมัครต้องไม่เป็นวันที่ผ่านมาแล้ว'),
+  // ไม่บังคับ: เว้นว่างได้ ถ้ากรอกต้องเป็น URL
+  applyUrl: z.union([
+    z.literal(''),
+    z.url({ error: 'ลิงก์ต้องเป็น URL ที่ถูกต้อง เช่น https://example.org' }).max(300, 'ลิงก์ยาวเกินไป'),
+  ]),
   description: z.string().trim().min(20, 'รายละเอียดต้องมีอย่างน้อย 20 ตัวอักษร').max(5000, 'รายละเอียดยาวเกินไป'),
   eligibility: z.string().trim().min(10, 'คุณสมบัติต้องมีอย่างน้อย 10 ตัวอักษร').max(3000, 'คุณสมบัติยาวเกินไป'),
 })
@@ -63,12 +72,13 @@ export function validateScholarshipForm(values: ScholarshipFormValues): Validati
     }
     return { success: false, errors }
   }
-  const { amount, deadline, ...rest } = parsed.data
+  const { amount, deadline, applyUrl, ...rest } = parsed.data
   return {
     success: true,
     data: {
       ...rest,
       amount: amount ? amount : null,
+      applyUrl: applyUrl ? applyUrl : null,
       // ปิดรับสมัครตอนสิ้นวัน (เวลาไทย)
       deadline: new Date(`${deadline}T23:59:59+07:00`).toISOString(),
     },
